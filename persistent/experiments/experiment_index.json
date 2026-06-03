@@ -1,0 +1,15 @@
+{
+  "experiments": [
+    {
+      "experiment_id": "exp_20260603_001",
+      "strategy_id": "example_ma_cross_v1",
+      "status": "completed_stub"
+    }
+  ],
+  "metadata": {
+    "workflow_id": "bootstrap",
+    "source": "persistent.experiments.index",
+    "created_at": "2026-06-03T00:00:00+00:00",
+    "created_by": "LeaderAgent"
+  }
+}
