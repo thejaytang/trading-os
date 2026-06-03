@@ -2,7 +2,7 @@
 
 ## System mission
 
-Build and operate `trading-os`, a Codex-operated multi-agent quantitative trading research and execution system. The system supports research, strategy ingestion, local stubs for backtesting, QuantConnect-oriented artifacts, paper trading preparation, risk review, reporting, and long-term asset storage.
+Build and operate `trading-os`, a multi-agent quantitative trading research and execution system designed for Codex and Claude Code. The system supports research, strategy ingestion, local stubs for backtesting, QuantConnect-oriented artifacts, paper trading preparation, risk review, reporting, and long-term asset storage. It remains a normal Python project that can run from terminal commands, while agentic coding tools use these rules to operate it safely.
 
 ## Agent hierarchy
 

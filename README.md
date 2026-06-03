@@ -4,12 +4,27 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-1f6feb)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/tests-pytest-2da44e)](tests/)
+[![Designed for](https://img.shields.io/badge/designed%20for-Codex%20%2F%20Claude%20Code-6f42c1)](AGENTS.md)
 [![Mode](https://img.shields.io/badge/default-paper%20mode-0969da)](config/broker_mode.yaml)
 [![Safety](https://img.shields.io/badge/live%20trading-disabled-b42318)](docs/risk_policy.md)
 
-`trading-os` is a Codex-operated multi-agent quantitative trading research and execution system. It is designed to turn market data, research notes, strategy ideas, risk checks, and execution preparation into a controlled workflow with auditable artifacts.
+`trading-os` is a multi-agent quantitative trading research and execution system designed for **Codex** and **Claude Code**. It gives agentic coding tools a structured operating environment for data work, research, strategy ingestion, backtesting stubs, risk review, reporting, and execution preparation.
+
+It remains a normal **Python** project. Tests and workflows can run directly from the terminal, while **Codex** or **Claude Code** can use the repository structure, agent roles, schemas, and policy files to operate the system with clearer boundaries.
 
 It is not a live trading bot. The current implementation is a local, safety-first scaffold with adapter stubs for **Massive**, **SEC EDGAR**, **FRED**, **QuantConnect**, and **IBKR**.
+
+## Designed For Codex And Claude Code
+
+The project is organized so agentic coding tools can inspect intent, choose the right workflow, edit safely, and leave auditable artifacts.
+
+- `AGENTS.md` defines the operating rules, authority boundaries, and do-not-do list.
+- `system/agents/` separates responsibilities across 10 named agents.
+- `system/schemas/` gives structured contracts for strategies, orders, signals, reports, risk, and promotion.
+- `config/` keeps policy decisions explicit instead of hidden in code.
+- `workspace/` is temporary working state, while `persistent/` is the reviewed asset library.
+- **RiskControlAgent** and **OrderSchema** keep trading actions behind explicit validation gates.
+- Terminal commands such as `make test`, `make daily`, and `make strategy-ingestion` still work without **Codex** or **Claude Code**.
 
 ## What This System Does
 
