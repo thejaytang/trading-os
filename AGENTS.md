@@ -8,6 +8,20 @@ Build and operate `trading-os`, a multi-agent quantitative trading research and 
 
 `LeaderAgent` is the top-level orchestrator. It may call and coordinate `DataAgent`, `ResearchAgent`, `StrategyAgent`, `QuantEngineeringAgent`, `QuantConnectAgent`, `PortfolioCapitalAgent`, `RiskControlAgent`, `BrokerExecutionAgent`, and `ReportingAgent`.
 
+## Session bootstrap
+
+Every Codex or Claude Code session in this repository must start by routing the user request through `LeaderAgent`.
+
+Default command:
+
+```bash
+make leader TASK="short description of the user request"
+```
+
+This command writes `leader_packet.json`, `delegation_plan.json`, and `agent_trace.json` under `workspace/active_runs/<workflow_id>`, and updates `workspace/handoff/leader_packet.json`.
+
+The default delegation mode is `full_team`: `LeaderAgent` calls `DataAgent`, `ResearchAgent`, `StrategyAgent`, `QuantEngineeringAgent`, `QuantConnectAgent`, `PortfolioCapitalAgent`, `RiskControlAgent`, `BrokerExecutionAgent`, and `ReportingAgent`. For trivial read-only questions, the assistant may avoid running the command only if it still explicitly reasons as `LeaderAgent` and no file, workflow, trading, capital, risk, or promotion decision is involved.
+
 ## LeaderAgent authority
 
 `LeaderAgent` can create subagents, assign skills, call all agents, review candidate artifacts, and promote approved artifacts from `workspace` to `persistent`. It cannot override `RiskControlAgent`, execute live trades, modify a real broker account, disable audit logs, or write real credentials.

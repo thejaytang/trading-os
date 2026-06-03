@@ -2,7 +2,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from system.workflows._helpers import metadata, new_workflow_id, root_path, write_json, write_text
+from system.workflows._helpers import (
+    leader_packet,
+    metadata,
+    new_workflow_id,
+    root_path,
+    write_json,
+    write_leader_packet,
+    write_text,
+)
 
 DEFAULT_STRATEGY_TEXT = "Moving average cross strategy using SPY with paper-only stub execution."
 
@@ -10,6 +18,10 @@ DEFAULT_STRATEGY_TEXT = "Moving average cross strategy using SPY with paper-only
 def run(strategy_text: str = DEFAULT_STRATEGY_TEXT, root: str | Path | None = None, workflow_id: str | None = None) -> dict:
     root_dir = root_path(root)
     workflow_id = workflow_id or new_workflow_id("strategy_ingestion")
+    run_dir = root_dir / "workspace" / "active_runs" / workflow_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    leader = leader_packet(workflow_id, "strategy ingestion workflow", "strategy_ingestion_workflow")
+    leader_packet_path = write_leader_packet(root_dir, run_dir, leader)
     strategy_id = "candidate_ma_cross_v1"
     candidate_dir = root_dir / "workspace" / "promotion_queue" / "candidate_strategies" / strategy_id
     candidate_dir.mkdir(parents=True, exist_ok=True)
@@ -56,7 +68,13 @@ class CandidateMovingAverageCrossAlgorithm:
 """)
     write_json(candidate_dir / "metadata.json", metadata(workflow_id, "strategy_ingestion_workflow", "StrategyAgent"))
     write_text(candidate_dir / "changelog.md", "# Changelog\n\n- v1: Created candidate strategy package.\n")
-    return {"workflow_id": workflow_id, "strategy_id": strategy_id, "candidate_dir": str(candidate_dir), "status": "completed_stub"}
+    return {
+        "workflow_id": workflow_id,
+        "strategy_id": strategy_id,
+        "candidate_dir": str(candidate_dir),
+        "leader_packet": str(leader_packet_path),
+        "status": "completed_stub",
+    }
 
 
 if __name__ == "__main__":

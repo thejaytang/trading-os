@@ -30,3 +30,19 @@ def write_text(path: Path, payload: str) -> Path:
 
 def metadata(workflow_id: str, source: str, created_by: str) -> dict[str, Any]:
     return default_metadata(workflow_id, source, created_by)
+
+
+def leader_packet(workflow_id: str, task: str, entrypoint: str) -> dict[str, Any]:
+    from system.agents import LeaderAgent
+
+    return LeaderAgent().run({
+        "workflow_id": workflow_id,
+        "task": task,
+        "entrypoint": entrypoint,
+    })
+
+
+def write_leader_packet(root_dir: Path, run_dir: Path, packet: dict[str, Any]) -> Path:
+    path = write_json(run_dir / "leader_packet.json", packet)
+    write_json(root_dir / "workspace" / "handoff" / "leader_packet.json", packet)
+    return path

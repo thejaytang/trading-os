@@ -24,11 +24,14 @@ The project is organized so agentic coding tools can inspect intent, choose the 
 - `config/` keeps policy decisions explicit instead of hidden in code.
 - `workspace/` is temporary working state, while `persistent/` is the reviewed asset library.
 - **RiskControlAgent** and **OrderSchema** keep trading actions behind explicit validation gates.
+- Every **Codex** or **Claude Code** session should start through **LeaderAgent** with `make leader TASK="..."`.
+- **LeaderAgent** defaults to **full_team** mode and creates an auditable delegation plan across the nine subagents.
 - Terminal commands such as `make test`, `make daily`, and `make strategy-ingestion` still work without **Codex** or **Claude Code**.
 
 ## What This System Does
 
 - Coordinates 10 specialized agents through **LeaderAgent**.
+- Routes agentic tool sessions through **LeaderAgent** first, then calls the full subagent team by default.
 - Converts research and strategy ideas into structured candidate assets.
 - Builds local quick backtest artifacts and **QuantConnect**-oriented code stubs.
 - Keeps workflow output in `workspace/` until it is reviewed.
@@ -56,6 +59,7 @@ The project is organized so agentic coding tools can inspect intent, choose the 
 
 | Workflow | Output |
 | --- | --- |
+| Leader bootstrap | **LeaderAgent** packet, full-team delegation plan, and agent trace. |
 | Daily workflow | Data packet, research packet, risk packet, signal file, and report candidate. |
 | Strategy ingestion | Parsed strategy package, metadata, risk file, source, and **QuantConnect** stub. |
 | Backtest workflow | Local experiment candidate with params, cost model, slippage model, results, and review. |
@@ -86,6 +90,14 @@ source .venv/bin/activate
 pip install -e .
 make test
 ```
+
+Start a **Codex** or **Claude Code** session through **LeaderAgent**:
+
+```bash
+make leader TASK="describe the current request"
+```
+
+This writes `leader_packet.json`, `delegation_plan.json`, and `agent_trace.json` under `workspace/active_runs/<workflow_id>`. These generated runtime files are local-only and ignored by Git.
 
 Run the local daily workflow:
 

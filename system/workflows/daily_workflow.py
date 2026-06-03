@@ -2,7 +2,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from system.workflows._helpers import metadata, new_workflow_id, root_path, write_json, write_text
+from system.workflows._helpers import (
+    leader_packet,
+    metadata,
+    new_workflow_id,
+    root_path,
+    write_json,
+    write_leader_packet,
+    write_text,
+)
 
 
 def run(root: str | Path | None = None, workflow_id: str | None = None) -> dict:
@@ -10,6 +18,8 @@ def run(root: str | Path | None = None, workflow_id: str | None = None) -> dict:
     workflow_id = workflow_id or new_workflow_id("daily")
     run_dir = root_dir / "workspace" / "active_runs" / workflow_id
     run_dir.mkdir(parents=True, exist_ok=True)
+    leader = leader_packet(workflow_id, "daily workflow", "daily_workflow")
+    leader_packet_path = write_leader_packet(root_dir, run_dir, leader)
 
     data_packet = {
         "symbols": ["SPY", "QQQ"],
@@ -52,6 +62,7 @@ def run(root: str | Path | None = None, workflow_id: str | None = None) -> dict:
     return {
         "workflow_id": workflow_id,
         "run_dir": str(run_dir),
+        "leader_packet": str(leader_packet_path),
         "daily_signals": str(root_dir / "outputs" / "daily_signals" / "latest.json"),
         "report_candidate": str(candidate_dir),
         "status": "completed_stub",
