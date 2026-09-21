@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-labelledby="title desc">
+<title id="title">Trading OS</title><desc id="desc">为 Codex 和 Claude Code 提供结构化本地工作区，用于量化研究和模拟交易准备。</desc>
+<rect width="1200" height="370" rx="18" fill="#142A35"/>
+<rect x="64" y="49" width="52" height="6" rx="3" fill="#FFC778"/>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,sans-serif">
+<text x="64" y="96" font-size="17" letter-spacing="2" fill="#FFC778">项目概览</text>
+<text x="64" y="157" font-size="47" font-weight="700" fill="#FFFFFF">Trading OS</text>
+<text x="64" y="206" font-size="27" fill="#D5E4E9">为 Codex 和 Claude Code</text>
+<text x="64" y="243" font-size="27" fill="#D5E4E9">提供结构化本地工作区，用于量化研究和模拟交易准备。</text>
+</g></svg>
